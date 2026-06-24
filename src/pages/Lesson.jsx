@@ -3,6 +3,14 @@ import { useParams, useNavigate } from "react-router-dom";
 const data = {
   "Wo & Woher": {
     title: "Wo & Woher (Dimana & Dari mana)",
+    memo: [
+      "Wo = dimana (tanpa R)",
+      "Woher = dari mana (pakai R)",
+      "Wer = siapa (orang)",
+      "Wie = bagaimana",
+      "Was = apa",
+      "Wann = kapan",
+    ],
     material: [
       {
         q: "Wo wohnst du?",
@@ -19,6 +27,11 @@ const data = {
 
   Wie: {
     title: "Wie (Bagaimana / Nama)",
+    memo: [
+      "Wie heißt du? = siapa nama kamu",
+      "Ich bin = saya adalah",
+      "Wie = cara / bagaimana / nama",
+    ],
     material: [
       {
         q: "Wie heißt du?",
@@ -30,6 +43,13 @@ const data = {
 
   Wer: {
     title: "Wer ist das? (Siapa dia)",
+    memo: [
+      "Wer = siapa (orang)",
+      "Er = laki-laki",
+      "Sie = perempuan",
+      "Es = benda/netral",
+      "Subjek = pelaku dalam kalimat",
+    ],
     material: [
       {
         q: "Wer ist sie?",
@@ -46,6 +66,12 @@ const data = {
 
   "Was & Wann": {
     title: "Was & Wann",
+    memo: [
+      "Was = apa",
+      "Wann = kapan",
+      "Was + verb = menanyakan aktivitas",
+      "Wann + waktu = menanyakan waktu",
+    ],
     material: [
       {
         q: "Was lernst du?",
@@ -67,6 +93,15 @@ const data = {
 
   "W-Fragen": {
     title: "W-Fragen (Pertanyaan dasar)",
+    memo: [
+      "Wo = dimana",
+      "Woher = dari mana",
+      "Wie = bagaimana",
+      "Wer = siapa",
+      "Was = apa",
+      "Wann = kapan",
+      "Semua verb berubah sesuai subjek (konjugasi)",
+    ],
     material: [
       {
         q: "wo = dimana",
@@ -100,8 +135,15 @@ const data = {
       },
     ],
   },
+
   Verben: {
     title: "Unregelmäßige Verben (Kata kerja tidak beraturan)",
+    memo: [
+      "Kata kerja berubah sesuai subjek (konjugasi)",
+      "Contoh: ich lese, du liest, er liest",
+      "ich = bentuk dasar + e (kadang berubah)",
+      "du / er = bentuk berubah (sering ada i / ie)",
+    ],
     material: [
       {
         q: "lesen",
@@ -128,6 +170,16 @@ const data = {
 
   Zahlen: {
     title: "Zahlen (Angka)",
+    memo: [
+      "0–12 harus dihafal",
+      "13–19 = tambah -zehn",
+      "20+ pakai pola puluhan",
+      "21–99 = satuan + und + puluhan",
+      "Contoh: 21 = ein und zwanzig",
+      "60/70/80/90 = -zig",
+      "hundert = 100",
+      "tausend = 1000",
+    ],
     material: [
       { q: "eins", a: "1", id: "1" },
       { q: "zwei", a: "2", id: "2" },
@@ -182,22 +234,41 @@ export default function Lesson() {
   }
 
   return (
-    <div className="min-h-screen bg-yellow-50 p-10">
-      <button onClick={() => navigate(-1)} className="mb-6 text-blue-500">
+    <div className="relative min-h-screen bg-gradient-to-b from-pink-100 via-pink-50 to-white p-10 overflow-hidden">
+      <div className="absolute top-10 left-10 w-72 h-72 bg-yellow-200 rounded-full blur-3xl opacity-20"></div>
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-pink-200 rounded-full blur-3xl opacity-20"></div>
+
+      <button
+        onClick={() => navigate(-1)}
+        className="mb-8 bg-white px-5 py-2 rounded-xl shadow-sm hover:shadow-md transition-all"
+      >
         ← Kembali
       </button>
 
-      <h1 className="text-4xl font-bold mb-2">{lesson.title}</h1>
+      <h1 className="text-5xl font-bold text-yellow-800 mb-3">
+        {lesson.title}
+      </h1>
 
-      <p className="text-gray-500 mb-8">Catatan dari Acha 🌻</p>
+      <p className="text-gray-600 italic mb-6">
+        Catatan kecil Bahasa Jerman 🌻
+      </p>
 
+      {/* MEMO */}
+      <div className="mb-8 bg-white/70 p-4 rounded-xl shadow">
+        <h3 className="font-semibold mb-2">📝 Memo</h3>
+        <ul className="list-disc pl-5 text-sm text-blue-700 space-y-1">
+          {lesson.memo.map((m, i) => (
+            <li key={i}>{m}</li>
+          ))}
+        </ul>
+      </div>
+
+      {/* MATERIAL */}
       <div className="space-y-4">
         {lesson.material.map((item, i) => (
           <div key={i} className="bg-white p-4 rounded-xl shadow">
             <p className="text-gray-400 text-sm">{item.id}</p>
-
             <p className="font-bold text-lg">{item.q}</p>
-
             {item.a && <p className="text-green-600 mt-1">{item.a}</p>}
           </div>
         ))}
